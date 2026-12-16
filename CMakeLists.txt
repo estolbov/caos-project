@@ -10,5 +10,6 @@ add_compile_options(-Wall -Wextra -g)
 add_executable(server
     server.c
     field.c
+    bomb.c
     # client.c
 )
