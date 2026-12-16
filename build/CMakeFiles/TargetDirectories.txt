@@ -1,0 +1,3 @@
+/home/bakubam/caos-project/build/CMakeFiles/server.dir
+/home/bakubam/caos-project/build/CMakeFiles/edit_cache.dir
+/home/bakubam/caos-project/build/CMakeFiles/rebuild_cache.dir

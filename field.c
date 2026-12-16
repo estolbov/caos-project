@@ -1,9 +1,10 @@
-#include <field.h>
+#include "field.h"
+
 #include <stdlib.h>
 #include <sys/mman.h>
 #include <stdio.h>
 
-size_t dfs(struct field *field, size_t row, size_t col, char *seen) {
+size_t dfs(Field *field, size_t row, size_t col, char *seen) {
     size_t pos = row * field->size + col;
 
     if (seen[pos] || field->arr[pos] != SHIP) {
@@ -21,13 +22,17 @@ size_t dfs(struct field *field, size_t row, size_t col, char *seen) {
     return count;
 }
 
-struct field *init_field(size_t size) {
+Field *init_field(size_t size, size_t ship_size) {
     if (size == 0) {
         perror("invalid size");
         return NULL;
     }
+    if (ship_size == 0) {
+        perror("invalid size");
+        return NULL;
+    }
 
-    struct field *field = calloc(1, sizeof(*field));
+    Field *field = calloc(1, sizeof(*field));
 
     if (field == NULL) {
         perror("calloc failed");
@@ -35,6 +40,7 @@ struct field *init_field(size_t size) {
     }
 
     field->size = size;
+    field->ship_size = ship_size;
     field->arr = mmap(
         NULL, field->size * field->size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0
     ); 
@@ -49,20 +55,20 @@ struct field *init_field(size_t size) {
     return field;
 }
 
-void destroy_field(struct field *field) {
+void destroy_field(Field *field) {
    munmap(field->arr, field->size * field->size);   
    free(field);
 }
 
-char *get_cell(struct field *field, size_t row, size_t col) {
+char *get_cell(Field *field, size_t row, size_t col) {
     return field->arr + row * field->size + col;
 }
 
-void set_cell(struct field *field, size_t row, size_t col) {
+void set_cell(Field *field, size_t row, size_t col) {
     *get_cell(field, row, col) = SHIP;
 }
 
-char try_hit(struct field *field, size_t row, size_t col) {
+char try_hit(Field *field, size_t row, size_t col) {
     char *cell = get_cell(field, row, col);
 
     if (*cell == SHIP) { *cell = HIT; }
@@ -72,7 +78,7 @@ char try_hit(struct field *field, size_t row, size_t col) {
     return *cell;
 }
 
-char check_correct(struct field *field, size_t number_of_vertices) {
+char check_correct(Field *field) {
     size_t count = 0, start = 0;
 
     for (size_t i = 0; i < field->size * field->size; ++i) {
@@ -82,7 +88,7 @@ char check_correct(struct field *field, size_t number_of_vertices) {
         }
     }
 
-    if (count == 0 || count != number_of_vertices) {
+    if (count == 0 || count != field->ship_size) {
         return 0;
     }
     
