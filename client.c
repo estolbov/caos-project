@@ -1,3 +1,5 @@
+#include "bomb.h"
+
 #include <sys/socket.h>
 #include <stdlib.h>
 #include <arpa/inet.h>
@@ -5,8 +7,6 @@
 #include <unistd.h>
 #include <errno.h>
 #include <string.h>
-
-#include "bomb.h"
 
 int connect_to_server(const char *ip, int port) {
     struct sockaddr_in addr = {0};
@@ -32,7 +32,7 @@ int connect_to_server(const char *ip, int port) {
     return sock;
 }
 
-// 0 прочитали до \n, -1 что-то не так
+// 0 -- прочитали до \n, -1 -- что-то не так
 int safe_recv(int sock, char *buf, size_t capacity) {
     size_t readed = 0;
 
@@ -41,13 +41,8 @@ int safe_recv(int sock, char *buf, size_t capacity) {
 
         ssize_t r = recv(sock, &ch, 1, 0);
 
-        if (r <= 0) {
-            if (errno == EINTR) {
-                continue;
-            }
-            return -1;
-        }
-
+        if (r < 0 && errno == EINTR) continue;
+        if (r <= 0) return -1;
 
         if (ch == '\n') {
             buf[readed] = '\0';
@@ -60,20 +55,15 @@ int safe_recv(int sock, char *buf, size_t capacity) {
     return -1;
 }
 
-// 0 - отправили все, -1 что-то не так
+// 0 -- отправили все, -1 -- что-то не так
 int safe_send(int sock, const char *buf, size_t size) {
     size_t written = 0;
 
     while (written < size) {
         ssize_t w = send(sock, buf + written, size - written, 0);
 
-        if (w <= 0) {
-            if (errno == EINTR) {
-                continue;
-            }
-
-            return -1;
-        }
+        if (w < 0 && errno == EINTR) continue;
+        if (w <= 0) return -1;
 
         written += w;
     }
@@ -81,6 +71,7 @@ int safe_send(int sock, const char *buf, size_t size) {
     return 0;
 }
 
+// 0 -- игра продолжается, 1 -- игра завершена, -1 -- ошибка
 int answer_to_server(int sock, const char *command) {
     const char *reply = command;
     size_t pairs = 1;
@@ -92,16 +83,24 @@ int answer_to_server(int sock, const char *command) {
         puts("Введи строку и столбец для выстрела:");
 
     } else if (strncmp(command, "PLACE ", 6) == 0) {
-        sscanf(command + 6, "%zu", &pairs);
+        size_t ship_size;
+        if (sscanf(command + 6, "%zu %zu", &ship_size, &pairs) != 2) {
+            return -1;
+        }
 
-        printf("Введи %zu пар координат:\n", pairs);
+        printf("Поле %zu на %zu. Введи %zu пар координат:\n", 
+                ship_size, ship_size, pairs);
         reply = "PLACE";
 
+    } else if (strcmp(command, "WIN") == 0) {
+        puts("Ты победил!");
+        return 1;
+    
     } else if (strcmp(command, "LOSE") == 0) {
         puts("Твой корабль потоплен.");
         bomb_start(); 
 
-        return -1;
+        return 1;
 
     } else {
         return -1;
