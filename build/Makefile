@@ -129,6 +129,30 @@ server/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/build
 .PHONY : server/fast
 
+bomb.o: bomb.c.o
+.PHONY : bomb.o
+
+# target to build an object file
+bomb.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/bomb.c.o
+.PHONY : bomb.c.o
+
+bomb.i: bomb.c.i
+.PHONY : bomb.i
+
+# target to preprocess a source file
+bomb.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/bomb.c.i
+.PHONY : bomb.c.i
+
+bomb.s: bomb.c.s
+.PHONY : bomb.s
+
+# target to generate assembly for a file
+bomb.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/server.dir/build.make CMakeFiles/server.dir/bomb.c.s
+.PHONY : bomb.c.s
+
 field.o: field.c.o
 .PHONY : field.o
 
@@ -186,6 +210,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... server"
+	@echo "... bomb.o"
+	@echo "... bomb.i"
+	@echo "... bomb.s"
 	@echo "... field.o"
 	@echo "... field.i"
 	@echo "... field.s"

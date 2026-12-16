@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/server.dir/bomb.c.o"
+  "CMakeFiles/server.dir/bomb.c.o.d"
   "CMakeFiles/server.dir/field.c.o"
   "CMakeFiles/server.dir/field.c.o.d"
   "CMakeFiles/server.dir/server.c.o"
