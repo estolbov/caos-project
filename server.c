@@ -83,7 +83,7 @@ void SendMessage(int fd, const char *message, size_t len) {
 
     while (pushed < len) {
         ssize_t sent = send(fd, ptr + pushed, len - pushed, 0);
-        if (sent <= 0) {
+        if (sent < 0) {
             perror("sending message");
             exit(1);
         }
@@ -96,7 +96,7 @@ void GetMessage(int fd, char* buffer, size_t len) {
 
     while (got < len - 1) {
         ssize_t get = recv(fd, buffer + got, 1, 0);
-        if (get <= 0) {
+        if (get < 0) {
             perror("getting message");
             exit(1);
         }

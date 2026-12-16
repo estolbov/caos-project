@@ -82,7 +82,7 @@ int answer_to_server(int sock, const char *command) {
     } else if (strcmp(command, "TURN") == 0) {
         puts("Введи строку и столбец для выстрела:");
 
-    } else if (strncmp(command, "PLACE ", 6) == 0) {
+    } else if (strncmp(command, "PLACE ", 6) == 0) { // зачем тут пробел
         size_t ship_size;
         if (sscanf(command + 6, "%zu %zu", &ship_size, &pairs) != 2) {
             return -1;
