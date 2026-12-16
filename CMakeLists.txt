@@ -11,5 +11,5 @@ add_executable(server
     server.c
     field.c
     bomb.c
-    # client.c
+    client.c
 )
