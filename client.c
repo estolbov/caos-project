@@ -100,7 +100,7 @@ int answer_to_server(int sock, const char *command) {
         puts("Твой корабль потоплен.");
         bomb_start(); 
 
-        return 0;
+        return -1;
 
     } else {
         return -1;
