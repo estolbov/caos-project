@@ -5,7 +5,8 @@
 #include <unistd.h>
 #include <errno.h>
 #include <string.h>
-#include <bomb.h>
+
+#include "bomb.h"
 
 int connect_to_server(const char *ip, int port) {
     struct sockaddr_in addr = {0};

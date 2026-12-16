@@ -13,8 +13,14 @@
 },
 {
   "directory": "/home/bakubam/caos-project/build",
-  "command": "/usr/bin/cc   -std=gnu11 -Wall -Wextra -g -o CMakeFiles/server.dir/bomb.c.o -c /home/bakubam/caos-project/bomb.c",
+  "command": "/usr/bin/cc   -std=gnu11 -Wall -Wextra -g -o CMakeFiles/client.dir/bomb.c.o -c /home/bakubam/caos-project/bomb.c",
   "file": "/home/bakubam/caos-project/bomb.c",
-  "output": "CMakeFiles/server.dir/bomb.c.o"
+  "output": "CMakeFiles/client.dir/bomb.c.o"
+},
+{
+  "directory": "/home/bakubam/caos-project/build",
+  "command": "/usr/bin/cc   -std=gnu11 -Wall -Wextra -g -o CMakeFiles/client.dir/client.c.o -c /home/bakubam/caos-project/client.c",
+  "file": "/home/bakubam/caos-project/client.c",
+  "output": "CMakeFiles/client.dir/client.c.o"
 }
 ]

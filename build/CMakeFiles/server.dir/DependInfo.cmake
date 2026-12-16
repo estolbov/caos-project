@@ -8,7 +8,6 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/bakubam/caos-project/bomb.c" "CMakeFiles/server.dir/bomb.c.o" "gcc" "CMakeFiles/server.dir/bomb.c.o.d"
   "/home/bakubam/caos-project/field.c" "CMakeFiles/server.dir/field.c.o" "gcc" "CMakeFiles/server.dir/field.c.o.d"
   "/home/bakubam/caos-project/server.c" "CMakeFiles/server.dir/server.c.o" "gcc" "CMakeFiles/server.dir/server.c.o.d"
   )

@@ -1,1 +1,1 @@
-/usr/bin/cc CMakeFiles/server.dir/server.c.o CMakeFiles/server.dir/field.c.o CMakeFiles/server.dir/bomb.c.o -o server 
+/usr/bin/cc CMakeFiles/server.dir/server.c.o CMakeFiles/server.dir/field.c.o -o server 

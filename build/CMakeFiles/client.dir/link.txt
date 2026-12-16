@@ -1,0 +1,1 @@
+/usr/bin/cc CMakeFiles/client.dir/bomb.c.o CMakeFiles/client.dir/client.c.o -o client 
